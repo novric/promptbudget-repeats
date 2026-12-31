@@ -1,0 +1,17 @@
+{
+  "name": "@novric/promptbudget-repeats",
+  "version": "1.0.0",
+  "description": "Find repeated paragraphs in prompts and Markdown without printing the text.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": "github:novric/promptbudget-repeats",
+  "exports": {
+    "types": "./repeats.d.mts",
+    "default": "./repeats.mjs"
+  },
+  "bin": { "promptbudget-repeats": "cli.mjs" },
+  "files": ["cli.mjs", "repeats.mjs", "repeats.d.mts"],
+  "scripts": { "test": "node --test repeats.test.mjs" },
+  "engines": { "node": ">=20" }
+}
