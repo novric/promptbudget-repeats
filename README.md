@@ -2,9 +2,30 @@
 
 Detect copied paragraphs in prompts and Markdown before they reach a model or a documentation build. The command reports line numbers and keeps the text out of the report. It reads a file or standard input and never rewrites your files.
 
-Runs locally with Node.js 20 or later. The JavaScript module also works in modern browsers. No dependencies, network calls or API keys.
+## Try it in your browser
 
-## Try it
+**[Open the live checker](https://novric.github.io/promptbudget-repeats/)** to review the example or paste a prompt. Your text stays in your browser. No sign-in or setup is needed.
+
+For an offline copy, [download the project ZIP](https://github.com/novric/promptbudget-repeats/archive/refs/heads/main.zip), unzip it and open **index.html** in a browser. All the code and the font are in that one file. You can disconnect from the internet.
+
+1. Try the sample or paste text with blank lines between paragraphs.
+2. Choose **Show original** or **Show copy** to locate a match. Uncheck any intentional repeats.
+3. **Preview** shows the result. **Copy result** leaves the original intact. **Remove selected** edits the working copy and offers one undo.
+
+The browser version accepts up to 300,000 UTF-16 code units and converts line endings to LF. It does not send or store your text. Your clipboard, device and browser extensions may retain data independently. The sample and the checker work without an account. The GitHub links open an external site.
+
+## Use in a build
+
+The command requires Node.js 20 or later. To install the pinned release in another project and check a document, run
+
+```sh
+npm install --save-dev https://github.com/novric/promptbudget-repeats/archive/refs/tags/v1.0.0.tar.gz
+npx promptbudget-repeats --check prompt.md
+```
+
+The package has no runtime dependencies. The first command downloads it from GitHub. The checker then runs locally. Start with a reporting run without `--check` if your prompts intentionally repeat instructions.
+
+## Command-line example
 
 From the project folder, run this example in a terminal.
 
@@ -61,4 +82,4 @@ Run `node --test repeats.test.mjs`. For a bug report, provide a small synthetic 
 
 ## License
 
-[MIT](LICENSE)
+The checker is available under the [MIT license](LICENSE). The browser page includes Figtree under the SIL Open Font License 1.1. The font notice and license are embedded in the HTML.
