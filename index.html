@@ -434,7 +434,7 @@ function analyze(){
   opt={minLength:Number($('min').value)}
   matches=original.length<=maxChars?findRepeats(original,opt):[]
   shown=Math.min(matches.length,50)
-  chosen=new Set(matches.length<=50?matches.map(m=>m.line):[])
+  chosen=new Set(isSample&&matches.length<=50?matches.map(m=>m.line):[])
   drawList()
   $('list').scrollTop=0
   render()

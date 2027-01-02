@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { createContext, runInContext } from 'node:vm'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -118,4 +119,54 @@ test('invalid flags, missing files and invalid UTF-8 return 2 without echoing in
     assert.ok(!r.stderr.includes('private-input'))
   }
   assert.equal(run([], Buffer.from([255])).status, 2)
+})
+
+test('browser rescans real text without preselecting removals', () => {
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+  const nodes = new Map()
+  const node = () => ({
+    value: '', addEventListener(name, handler) { this[name] = handler },
+    append() {}, replaceChildren() {}, setAttribute() {}, focus() {},
+    querySelector() { return node() }
+  })
+  const get = id => {
+    if (!nodes.has(id)) nodes.set(id, node())
+    return nodes.get(id)
+  }
+  get('min').value = '48'
+  const context = createContext({
+    document: {
+      getElementById: get, createElement: node, createTextNode: node,
+      createDocumentFragment: node, body: node()
+    },
+    window: node(), setTimeout() {}, clearTimeout() {}
+  })
+  runInContext(script, context)
+  assert.equal(runInContext('chosen.size', context), 2, 'sample is preselected')
+  const entry = get('entry')
+  const text = [rule, 'An unrelated paragraph.', rule, rule].join('\n\n')
+  entry.paste({ clipboardData: { getData: () => text }, preventDefault() {} })
+  assert.equal(entry.value, text)
+  assert.equal(runInContext('matches.length', context), 2)
+  assert.equal(runInContext('chosen.size', context), 0)
+  get('all').onclick()
+  assert.equal(runInContext('chosen.size', context), 2)
+  runInContext('chosen.delete(matches[0].line); render()', context)
+  entry.value = text.replace('unrelated', 'updated')
+  entry.input()
+  assert.equal(runInContext('chosen.size', context), 0)
+  get('preview').onclick()
+  assert.equal(entry.value, text.replace('unrelated', 'updated'))
+  get('original').onclick()
+  get('all').onclick()
+  get('min').value = '24'
+  get('min').onchange()
+  assert.equal(runInContext('chosen.size', context), 0)
+  get('all').onclick()
+  get('apply').onclick()
+  assert.equal(entry.value, [rule, 'An updated paragraph.'].join('\n\n'))
+  get('undo').onclick()
+  assert.equal(entry.value, text.replace('unrelated', 'updated'))
+  assert.equal(runInContext('chosen.size', context), 0)
 })

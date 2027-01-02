@@ -9,7 +9,7 @@ Detect copied paragraphs in prompts and Markdown before they reach a model or a 
 For an offline copy, [download the project ZIP](https://github.com/novric/promptbudget-repeats/archive/refs/heads/main.zip), unzip it and open **index.html** in a browser. All the code and the font are in that one file. You can disconnect from the internet.
 
 1. Try the sample or paste text with blank lines between paragraphs.
-2. Choose **Show original** or **Show copy** to locate a match. Uncheck any intentional repeats.
+2. Choose **Show original** or **Show copy** to locate a match. Select only the copies you want to remove. The sample starts selected; your own text starts unselected, and edits reset the selection.
 3. **Preview** shows the result. **Copy result** leaves the original intact. **Remove selected** edits the working copy and offers one undo.
 
 The browser version accepts up to 300,000 UTF-16 code units and converts line endings to LF. It does not send or store your text. Your clipboard, device and browser extensions may retain data independently. The sample and the checker work without an account. The GitHub links open an external site.
